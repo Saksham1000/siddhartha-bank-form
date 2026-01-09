@@ -1,0 +1,436 @@
+@model SiddharthaBankForm.Models.AccountOpeningViewModel
+@{
+    ViewBag.Title = "Account Opening Form - Siddhartha Bank";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <h1 class="hero-title">Account Opening Form</h1>
+        <div class="title-underline"></div>
+        <p class="hero-subtitle">You have selected the product form for</p>
+        <div class="product-dropdown">
+            @Html.DropDownListFor(m => m.SelectedProduct, (IEnumerable<SelectListItem>)ViewBag.Products, new { @class = "form-select" })
+        </div>
+    </div>
+</section>
+
+<!-- Main Form Section -->
+<section class="form-section">
+    <div class="container">
+        <!-- Existing Account Question -->
+        <div class="existing-account-question">
+            <p class="question-text">*Do you have an existing account with Siddhartha Bank?</p>
+            <div class="toggle-switch-container">
+                <span class="toggle-label toggle-yes">Yes</span>
+                <label class="toggle-switch">
+                    <input type="checkbox" class="toggle-input" id="hasExistingAccount" name="HasExistingAccount" />
+                    <span class="toggle-slider"></span>
+                </label>
+                <span class="toggle-label toggle-no">No</span>
+            </div>
+        </div>
+
+        <!-- NRB Directive Message -->
+        <div id="existingAccountMessage" class="nrb-message-card" style="display: none;">
+            <p class="nrb-text-english">
+                As per NRB Directive Section no. 16.17 "A natural person cannot open more than one account of same nature (saving)."
+            </p>
+            <p class="nrb-text-nepali">
+                बैंक वा वित्तीय संस्थाले प्राकृतिक व्यक्तिको नाममा स्वदेशी मुद्रामा एउटै प्रकृतिको एक भन्दा बढी खाता खोल्न पाइने छैन
+            </p>
+            <p class="nrb-link-text">
+                <a href="https://www.siddharthabank.com/accounts" class="nrb-link">Click here</a>, to go back to the Accounts Page.
+            </p>
+        </div>
+
+        <!-- Form Container -->
+        <div id="accountFormContainer">
+            <form asp-action="OpenAccount" asp-controller="Account" method="post" class="account-form" id="accountForm">
+                @Html.AntiForgeryToken()
+                
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger validation-summary" role="alert" style="display: none;"></div>
+
+                <div class="form-card">
+                    <!-- Row 1: Account Type, Salutation, Applying From -->
+                    <div class="row mb-4">
+                        <div class="col-lg-3 col-md-4">
+                            <label class="form-label-inline">Account Type <span class="text-danger">*</span></label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="AccountType" value="Individual" class="form-check-input" checked />
+                                    <span class="radio-checkmark"></span> Individual
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="AccountType" value="Minor" class="form-check-input" />
+                                    <span class="radio-checkmark"></span> Minor
+                                </label>
+                            </div>
+                            <span asp-validation-for="AccountType" class="text-danger small"></span>
+                        </div>
+                        <div class="col-lg-5 col-md-4">
+                            <label class="form-label-inline">Salutation <span class="text-danger">*</span></label>
+                            <div class="radio-group">
+                                <label class="radio-label"><input type="radio" name="Salutation" value="Mr" class="form-check-input" /><span class="radio-checkmark"></span> Mr</label>
+                                <label class="radio-label"><input type="radio" name="Salutation" value="Mrs" class="form-check-input" /><span class="radio-checkmark"></span> Mrs</label>
+                                <label class="radio-label"><input type="radio" name="Salutation" value="M/S" class="form-check-input" /><span class="radio-checkmark"></span> M/S</label>
+                                <label class="radio-label"><input type="radio" name="Salutation" value="Miss" class="form-check-input" /><span class="radio-checkmark"></span> Miss</label>
+                                <label class="radio-label"><input type="radio" name="Salutation" value="Minor" class="form-check-input" /><span class="radio-checkmark"></span> Minor</label>
+                            </div>
+                            <span asp-validation-for="Salutation" class="text-danger small"></span>
+                        </div>
+                        <div class="col-lg-4 col-md-4">
+                            <div class="form-floating-custom">
+                                <label class="floating-label">Nepalese Citizen Applying From <span class="text-danger">*</span></label>
+                                @Html.DropDownListFor(m => m.ApplyingFrom, (IEnumerable<SelectListItem>)ViewBag.ApplyingFromOptions, new { @class = "form-control form-select", id = "ApplyingFrom" })
+                                <span asp-validation-for="ApplyingFrom" class="text-danger small"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 2: Name Fields -->
+                    <div class="row mb-4">
+                        <div class="col-lg-4 col-md-4">
+                            <div class="form-floating-custom">
+                                <label class="floating-label">First Name <span class="text-danger">*</span></label>
+                                <input asp-for="FirstName" class="form-control" id="FirstName" />
+                                <span asp-validation-for="FirstName" class="text-danger small"></span>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4">
+                            <div class="form-floating-custom">
+                                <label class="floating-label">Middle Name</label>
+                                <input asp-for="MiddleName" class="form-control" />
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4">
+                            <div class="form-floating-custom">
+                                <label class="floating-label">Last Name <span class="text-danger">*</span></label>
+                                <input asp-for="LastName" class="form-control" id="LastName" />
+                                <span asp-validation-for="LastName" class="text-danger small"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 3: Contact Information -->
+                    <div class="row mb-4">
+                        <div class="col-lg-4 col-md-4">
+                            <div class="form-floating-custom">
+                                <label class="floating-label">Mobile No <span class="text-danger">*</span></label>
+                                <input asp-for="MobileNo" class="form-control" type="tel" id="MobileNo" />
+                                <span asp-validation-for="MobileNo" class="text-danger small"></span>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4">
+                            <div class="form-floating-custom">
+                                <label class="floating-label">Phone No.</label>
+                                <input asp-for="PhoneNo" class="form-control" type="tel" />
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4">
+                            <div class="form-floating-custom">
+                                <label class="floating-label">Email <span class="text-danger">*</span></label>
+                                <input asp-for="Email" class="form-control" type="email" id="Email" />
+                                <span asp-validation-for="Email" class="text-danger small"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 4: Date of Birth and Country -->
+                    <div class="row mb-4">
+                        <div class="col-lg-4 col-md-4">
+                            <div class="form-floating-custom">
+                                <label class="floating-label">Date of Birth(B.S.) <span class="text-danger">*</span></label>
+                                <div class="input-with-icon">
+                                    <input asp-for="DateOfBirthBS" 
+                                           class="form-control nepali-datepicker" 
+                                           id="dobBS" 
+                                           autocomplete="off" 
+                                           placeholder="YYYY-MM-DD" />
+                                    <span class="input-icon calendar-icon" id="dobBSCalendarIcon" style="cursor: pointer;">
+                                        <i class="bi bi-calendar3"></i>
+                                    </span>
+                                </div>
+                                <span asp-validation-for="DateOfBirthBS" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-4 col-md-4">
+                            <div class="form-floating-custom">
+                                <label class="floating-label">Date of Birth(A.D.) <span class="text-danger">*</span></label>
+                                <div class="input-with-icon">
+                                    <input asp-for="DateOfBirthAD" 
+                                           class="form-control date-input-ad" 
+                                           type="text" 
+                                           id="dobAD" 
+                                           placeholder="yyyy-mm-dd" 
+                                           autocomplete="off" />
+                                    <span class="input-icon calendar-icon" id="dobADCalendarIcon" style="cursor: pointer;">
+                                        <i class="bi bi-calendar3"></i>
+                                    </span>
+                                </div>
+                                <span asp-validation-for="DateOfBirthAD" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-4 col-md-4">
+                            <div class="form-floating-custom">
+                                <label class="floating-label">Applying From Country <span class="text-danger">*</span></label>
+                                @Html.DropDownListFor(m => m.ApplyingFromCountry, (IEnumerable<SelectListItem>)ViewBag.Countries, 
+                                    new { @class = "form-control form-select select2-country", id = "ApplyingFromCountry" })
+                                <span asp-validation-for="ApplyingFromCountry" class="text-danger small"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 5: Other Contact -->
+                    <div class="row mb-4">
+                        <div class="col-lg-4 col-md-4">
+                            <div class="form-floating-custom">
+                                <label class="floating-label">Other Contact Medium</label>
+                                @Html.DropDownListFor(m => m.OtherContactMedium, (IEnumerable<SelectListItem>)ViewBag.ContactMediums, new { @class = "form-control form-select" })
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4">
+                            <div class="form-floating-custom">
+                                <label class="floating-label">Other Contact Details</label>
+                                <input asp-for="OtherContactDetails" class="form-control" />
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4">
+                            <div class="form-floating-custom">
+                                <label class="floating-label">Are you an NRN ?</label>
+                                @Html.DropDownListFor(m => m.IsNRN, (IEnumerable<SelectListItem>)ViewBag.NRNOptions, new { @class = "form-control form-select" })
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 6: National ID -->
+                    <div class="row mb-4">
+                        <div class="col-lg-4 col-md-4">
+                            <div class="form-floating-custom">
+                                <label class="floating-label">National ID Number <span class="text-danger">*</span></label>
+                                <input asp-for="NationalIDNumber" class="form-control" id="NationalIDNumber" />
+                                <span asp-validation-for="NationalIDNumber" class="text-danger small"></span>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4">
+                            <div class="form-floating-custom">
+                                <label class="floating-label">National ID Issue Date BS <span class="text-danger">*</span></label>
+                                <div class="input-with-icon">
+                                    <input asp-for="NationalIDIssueDateBS" 
+                                           class="form-control nepali-datepicker-nid" 
+                                           id="nidIssueDateBS" 
+                                           autocomplete="off" 
+                                           placeholder="YYYY-MM-DD" />
+                                    <span class="input-icon calendar-icon" id="nidIssueDateBSCalendarIcon" style="cursor: pointer;">
+                                        <i class="bi bi-calendar3"></i>
+                                    </span>
+                                </div>
+                                <span asp-validation-for="NationalIDIssueDateBS" class="text-danger small"></span>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4">
+                            <div class="form-floating-custom">
+                                <label class="floating-label">National ID Issue Date AD <span class="text-danger">*</span></label>
+                                <div class="input-with-icon">
+                                    <input asp-for="NationalIDIssueDateAD" 
+                                           class="form-control" 
+                                           type="text" 
+                                           id="nidIssueDateAD" 
+                                           placeholder="yyyy-mm-dd" 
+                                           autocomplete="off" />
+                                    <span class="input-icon calendar-icon" id="nidIssueDateADCalendarIcon" style="cursor: pointer;">
+                                        <i class="bi bi-calendar3"></i>
+                                    </span>
+                                </div>
+                                <span asp-validation-for="NationalIDIssueDateAD" class="text-danger small"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 7: District and Captcha -->
+                    <div class="row mb-4 align-items-end">
+                        <div class="col-lg-4 col-md-4">
+                            <div class="form-floating-custom">
+                                <label class="floating-label">National ID Issue District <span class="text-danger">*</span></label>
+                                @Html.DropDownListFor(m => m.NationalIDIssueDistrict, (IEnumerable<SelectListItem>)ViewBag.Districts, 
+                                    new { @class = "form-control form-select select2-district", id = "NationalIDIssueDistrict" })
+                                <span asp-validation-for="NationalIDIssueDistrict" class="text-danger small"></span>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4">
+                            <div class="captcha-container">
+                                <div class="d-flex align-items-center gap-2">
+                                    <label class="form-label-inline mb-0">captcha</label>
+                                <img src="@Url.Action("GetCaptchaImage", "Account")" alt="Captcha" id="captchaImage" class="captcha-image" />
+                                    <button type="button" class="btn btn-link refresh-captcha p-0" onclick="refreshCaptcha()" title="Reload Image">
+                                    <i class="bi bi-arrow-clockwise"></i>
+                                </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-4">
+                            <div class="form-floating-custom">
+                                <label class="floating-label">Captcha <span class="text-danger">*</span></label>
+                                <input asp-for="Captcha" class="form-control" id="Captcha" />
+                                <span asp-validation-for="Captcha" class="text-danger small"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="row">
+                        <div class="col-12 text-end">
+                            <button type="submit" class="btn btn-submit">
+                                Proceed to Account Opening Form
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            // Existing account toggle
+            $('#hasExistingAccount').on('change', function () {
+                if ($(this).is(':checked')) {
+                    $('#accountFormContainer').hide();
+                    $('#existingAccountMessage').show();
+                } else {
+                    $('#accountFormContainer').show();
+                    $('#existingAccountMessage').hide();
+                }
+            });
+
+            // Initialize Select2
+            $('.select2-country, .select2-district').select2({
+                theme: 'bootstrap-5',
+                width: '100%',
+                placeholder: function () {
+                    return $(this).data('placeholder') || 'Select an option';
+                }
+            });
+
+            // Conversion flags
+            var isConvertingBS = false, isConvertingAD = false;
+            var isConvertingNIDBS = false, isConvertingNIDAD = false;
+
+            // Initialize Nepali Datepickers
+            $('#dobBS, #nidIssueDateBS').nepaliDatePicker({
+                dateFormat: 'YYYY-MM-DD',
+                closeOnDateSelect: true,
+                ndpYear: true,
+                ndpMonth: true,
+                ndpYearCount: 100,
+                onChange: function () {
+                    var id = $(this).attr('id');
+                    var bsDate = $(this).val();
+                    if (!bsDate) return;
+
+                    var targetAD = id === 'dobBS' ? '#dobAD' : '#nidIssueDateAD';
+                    var flag = id === 'dobBS' ? 'isConvertingBS' : 'isConvertingNIDBS';
+
+                    if (window[flag]) return;
+                    window[flag] = true;
+
+                    try {
+                        var bsObj = NepaliFunctions.ParseDate(bsDate);
+                        var adObj = NepaliFunctions.BS2AD(bsObj);
+                        var adStr = adObj.year + '-' + String(adObj.month).padStart(2, '0') + '-' + String(adObj.day).padStart(2, '0');
+                        $(targetAD).val(adStr);
+                    } catch (e) {
+                        console.error('BS to AD conversion error:', e);
+                    }
+                    window[flag] = false;
+                }
+            });
+
+            // A.D. fields: change to date type on focus, open picker on icon click
+            $('#dobAD, #nidIssueDateAD').on('focus click', function () {
+                this.type = 'date';
+                this.focus();
+            }).on('blur change', function () {
+                if (!this.value) this.type = 'text';
+            });
+
+            // Bidirectional A.D. → B.S. conversion
+            $('#dobAD, #nidIssueDateAD').on('change', function () {
+                var id = $(this).attr('id');
+                var adDate = $(this).val();
+                if (!adDate) return;
+
+                var targetBS = id === 'dobAD' ? '#dobBS' : '#nidIssueDateBS';
+                var flag = id === 'dobAD' ? 'isConvertingAD' : 'isConvertingNIDAD';
+
+                if (window[flag]) return;
+                window[flag] = true;
+
+                try {
+                    var parts = adDate.split('-');
+                    var adObj = { year: +parts[0], month: +parts[1], day: +parts[2] };
+                    var bsObj = NepaliFunctions.AD2BS(adObj);
+                    var bsStr = bsObj.year + '-' + String(bsObj.month).padStart(2, '0') + '-' + String(bsObj.day).padStart(2, '0');
+                    $(targetBS).val(bsStr).data('nepaliDatePicker')?.setDate(bsStr);
+                } catch (e) {
+                    console.error('AD to BS conversion error:', e);
+                }
+                window[flag] = false;
+            });
+
+            // Icon clicks - open calendars (BS uses Nepali datepicker plugin if available)
+            $('#dobBSCalendarIcon, #nidIssueDateBSCalendarIcon').on('click', function (e) {
+                e.preventDefault();
+                var targetSelector = $(this).attr('id').includes('dob') ? '#dobBS' : '#nidIssueDateBS';
+                var $target = $(targetSelector);
+                if (!$target.length) return;
+
+                // Try plugin's show method first
+                var picker = $target.data('nepaliDatePicker');
+                if (picker && typeof picker.show === 'function') {
+                    try { picker.show(); } catch (err) { $target.trigger('focus').trigger('click'); }
+                } else {
+                    // Fallback
+                    $target.trigger('focus').trigger('click');
+                }
+            });
+
+            $('#dobADCalendarIcon, #nidIssueDateADCalendarIcon').on('click', function (e) {
+                e.preventDefault();
+                var targetSelector = $(this).attr('id').includes('dob') ? '#dobAD' : '#nidIssueDateAD';
+                var $input = $(targetSelector);
+                var input = $input[0];
+                if (!input) return;
+
+                // Ensure input is date type to show native picker
+                try { input.type = 'date'; } catch (err) { }
+                input.focus();
+
+                // Modern browsers support showPicker()
+                if (typeof input.showPicker === 'function') {
+                    try { input.showPicker(); } catch (err) { $input.trigger('focus').trigger('click'); }
+                } else {
+                    // Fallback: simulate user interaction
+                    $input.trigger('focus').trigger('click');
+                }
+            });
+
+            // Real-time validation
+            $('#FirstName, #LastName, #MobileNo, #Email, #dobBS, #dobAD, #NationalIDNumber, #nidIssueDateBS, #nidIssueDateAD, #Captcha').on('blur', function () {
+                $(this).valid();
+        });
+        });
+
+        // Make refreshCaptcha globally accessible for the onclick attribute
+        function refreshCaptcha() {
+            $('#captchaImage').attr('src', '@Url.Action("GetCaptchaImage", "Account")?' + new Date().getTime());
+        }
+    </script>
+}

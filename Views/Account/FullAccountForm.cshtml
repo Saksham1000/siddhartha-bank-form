@@ -1,0 +1,17 @@
+@{
+    ViewBag.Title = "Full Account Form - Siddhartha Bank";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="card p-5 text-center">
+        <h3 class="text-success mb-3">Preliminary Form Submitted Successfully</h3>
+        <p class="lead">You can now continue with the full account opening process.</p>
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success mt-3">
+                @TempData["SuccessMessage"]
+            </div>
+        }
+    </div>
+</div>

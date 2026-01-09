@@ -1,0 +1,37 @@
+{
+  "Files": [
+    {
+      "Id": "C:\\Users\\Acer Nirto V 15\\Desktop\\siddhartha-bank-form\\wwwroot\\css\\site.css",
+      "PackagePath": "staticwebassets\\css\\site.css"
+    },
+    {
+      "Id": "C:\\Users\\Acer Nirto V 15\\Desktop\\siddhartha-bank-form\\wwwroot\\images\\README.md",
+      "PackagePath": "staticwebassets\\images\\README.md"
+    },
+    {
+      "Id": "C:\\Users\\Acer Nirto V 15\\Desktop\\siddhartha-bank-form\\wwwroot\\images\\siddhartha-logo.svg",
+      "PackagePath": "staticwebassets\\images\\siddhartha-logo.svg"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.SiddharthaBankForm.Microsoft.AspNetCore.StaticWebAssetEndpoints.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssetEndpoints.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.SiddharthaBankForm.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.build.SiddharthaBankForm.props",
+      "PackagePath": "build\\SiddharthaBankForm.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildMultiTargeting.SiddharthaBankForm.props",
+      "PackagePath": "buildMultiTargeting\\SiddharthaBankForm.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildTransitive.SiddharthaBankForm.props",
+      "PackagePath": "buildTransitive\\SiddharthaBankForm.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

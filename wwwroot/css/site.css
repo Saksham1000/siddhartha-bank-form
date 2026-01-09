@@ -1,0 +1,1027 @@
+/* ========================================
+   Siddhartha Bank - Account Opening Form
+   Responsive Styles with Bootstrap 5
+======================================== */
+
+/* Base Styles */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f5f5f5;
+}
+
+/* Header Styles */
+.main-header {
+  background-color: #fff;
+  padding: 15px 0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+}
+
+.logo-link {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.logo-icon {
+  width: 36px;
+  height: 36px;
+  margin-right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.logo-text {
+  font-size: 1.25rem;
+  color: #222;
+  font-weight: 400;
+}
+
+.logo-text strong {
+  font-weight: 700;
+}
+
+.logo-text strong {
+  font-weight: 700;
+}
+
+.header-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+}
+
+.support-info {
+  font-size: 0.9rem;
+  color: #333;
+}
+
+.social-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+}
+
+.social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.social-icon.facebook {
+  background-color: #3b5998;
+}
+.social-icon.twitter {
+  background-color: #1da1f2;
+}
+.social-icon.instagram {
+  background-color: #e4405f;
+}
+
+/* Hero Section */
+.hero-section {
+  background: linear-gradient(135deg, #f5a623 0%, #f7b731 50%, #f5a623 100%);
+  position: relative;
+  padding: 60px 0 80px;
+  overflow: hidden;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.3) 0%, transparent 50%),
+    linear-gradient(-45deg, rgba(255, 255, 255, 0.2) 0%, transparent 40%);
+  pointer-events: none;
+}
+
+.hero-overlay::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -20%;
+  width: 70%;
+  height: 200%;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.25) 0%, transparent 60%);
+  transform: rotate(-15deg);
+}
+
+.hero-overlay::after {
+  content: "";
+  position: absolute;
+  bottom: -30%;
+  right: -10%;
+  width: 50%;
+  height: 150%;
+  background: linear-gradient(-45deg, rgba(255, 255, 255, 0.15) 0%, transparent 50%);
+  transform: rotate(15deg);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.hero-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 15px;
+}
+
+.title-underline {
+  width: 60px;
+  height: 3px;
+  background-color: #333;
+  margin: 0 auto 25px;
+}
+
+.hero-subtitle {
+  font-size: 1rem;
+  color: #333;
+  margin-bottom: 15px;
+}
+
+.product-dropdown {
+  max-width: 300px;
+  margin: 0 auto;
+}
+
+.product-dropdown .form-select {
+  background-color: #fff;
+  border: 1px solid #ccc;
+  padding: 12px 15px;
+  font-size: 1rem;
+  border-radius: 4px;
+}
+
+/* Form Section */
+.form-section {
+  padding: 40px 0 60px;
+  background-color: #f5f5f5;
+}
+
+/* Existing Account Question */
+.existing-account-question {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.question-text {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 15px;
+}
+
+.toggle-switch-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.toggle-label {
+  font-size: 0.95rem;
+  color: #666;
+}
+
+.toggle-switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 26px;
+}
+
+.toggle-switch .toggle-input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #28a745;
+  transition: 0.3s;
+  border-radius: 26px;
+}
+
+.toggle-slider:before {
+  position: absolute;
+  content: "";
+  height: 20px;
+  width: 20px;
+  right: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: 0.3s;
+  border-radius: 50%;
+}
+
+.toggle-input:checked + .toggle-slider {
+  background-color: #28a745;
+}
+
+.toggle-input:checked + .toggle-slider:before {
+  transform: translateX(-24px);
+}
+
+/* NRB Message Card Styles */
+.nrb-message-card {
+  background-color: #f0f0f0;
+  border-radius: 8px;
+  padding: 50px 30px;
+  margin: 0 auto;
+  max-width: 900px;
+  text-align: center;
+}
+
+.nrb-text-english {
+  color: #dc3545;
+  font-size: 1rem;
+  margin-bottom: 15px;
+}
+
+.nrb-text-nepali {
+  color: #333;
+  font-size: 1rem;
+  margin-bottom: 20px;
+}
+
+.nrb-link-text {
+  color: #333;
+  font-size: 1rem;
+}
+
+.nrb-link {
+  color: #0d6efd;
+  text-decoration: none;
+}
+
+.nrb-link:hover {
+  text-decoration: underline;
+}
+
+/* Form Card */
+.form-card {
+  background-color: #f0f0f0;
+  border-radius: 8px;
+  padding: 30px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Form Labels */
+.form-label-inline {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 10px;
+  display: block;
+}
+
+/* Radio Group */
+.radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.radio-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: #333;
+  position: relative;
+  padding-left: 25px;
+}
+
+.radio-label input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.radio-checkmark {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 18px;
+  width: 18px;
+  background-color: #fff;
+  border: 2px solid #ccc;
+  border-radius: 50%;
+}
+
+.radio-label input[type="radio"]:checked ~ .radio-checkmark {
+  background-color: #28a745;
+  border-color: #28a745;
+}
+
+.radio-checkmark:after {
+  content: "";
+  position: absolute;
+  display: none;
+}
+
+.radio-label input[type="radio"]:checked ~ .radio-checkmark:after {
+  display: block;
+  left: 5px;
+  top: 2px;
+  width: 5px;
+  height: 9px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* Floating Label Custom */
+.form-floating-custom {
+  position: relative;
+  margin-bottom: 0;
+}
+
+.floating-label {
+  position: absolute;
+  top: -10px;
+  left: 12px;
+  background-color: #f0f0f0;
+  padding: 0 5px;
+  font-size: 0.8rem;
+  color: #666;
+  z-index: 1;
+}
+
+.floating-label .text-danger {
+  color: #dc3545 !important;
+}
+
+/* Labels should sit above inputs for clarity */
+.form-floating-custom label.floating-label {
+  position: relative;
+  top: 0;
+  left: 0;
+  background-color: transparent;
+  padding: 0;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+  color: #333;
+  display: block;
+}
+
+.form-floating-custom .form-control,
+.form-floating-custom .form-select {
+  border: 1px dashed #aaa;
+  border-radius: 4px;
+  padding: 12px 15px;
+  font-size: 0.95rem;
+  background-color: transparent;
+  height: auto;
+}
+
+.form-floating-custom .form-control:focus,
+.form-floating-custom .form-select:focus {
+  border-color: #f5a623;
+  box-shadow: none;
+  outline: none;
+}
+
+/* Input with Icon */
+.input-with-icon {
+  position: relative;
+}
+
+.input-with-icon .form-control {
+  padding-right: 40px;
+}
+
+.input-icon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #666;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.calendar-icon {
+  pointer-events: auto !important;
+  z-index: 10;
+  transition: color 0.2s;
+  cursor: pointer;
+}
+
+.calendar-icon:hover {
+  color: #f5a623;
+}
+
+.calendar-icon svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+/* Hide native HTML5 date picker icon completely */
+.date-input-ad[type="date"]::-webkit-calendar-picker-indicator {
+  display: none !important;
+  opacity: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+  pointer-events: none !important;
+  position: absolute !important;
+  right: -9999px !important;
+}
+
+.date-input-ad[type="date"]::-webkit-inner-spin-button,
+.date-input-ad[type="date"]::-webkit-outer-spin-button {
+  display: none !important;
+  -webkit-appearance: none !important;
+  margin: 0 !important;
+}
+
+/* Calendar Styles (reference) */
+.date-picker-container {
+  position: relative;
+}
+
+.date-picker-input {
+  position: relative;
+}
+
+.date-picker-input input {
+  padding-right: 40px;
+  border: 1px dashed #999;
+  border-radius: 0;
+  background-color: #fff;
+}
+
+.date-picker-input input:focus {
+  border-color: #f5a623;
+  box-shadow: none;
+}
+
+.date-picker-input .calendar-icon {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #666;
+  cursor: pointer;
+}
+
+.date-picker-input .calendar-icon:hover {
+  color: #f5a623;
+}
+
+.floating-label.required::after {
+  content: " *";
+  color: #e74c3c;
+}
+
+.calendar-popup {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 1000;
+  display: none;
+  min-width: 280px;
+  background-color: #f5a623;
+  border-radius: 5px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+
+.calendar-popup.show {
+  display: block;
+}
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px;
+  background-color: #f5a623;
+}
+
+.calendar-header .nav-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: #2196f3;
+  color: #fff;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.calendar-header .nav-btn:hover {
+  background-color: #1976d2;
+}
+
+.calendar-header select {
+  padding: 4px 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 13px;
+  margin: 0 5px;
+}
+
+.calendar-body {
+  background-color: #fef8e7;
+  padding: 10px;
+}
+
+.calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.calendar-weekdays span {
+  text-align: center;
+  font-weight: 600;
+  font-size: 13px;
+  color: #333;
+  padding: 5px 0;
+}
+
+.calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.calendar-day-bs {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f5c842;
+  border: none;
+  border-radius: 3px;
+  font-size: 13px;
+  color: #333;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.calendar-day-bs:hover {
+  background-color: #e0b035;
+}
+
+.calendar-day-bs.selected {
+  background-color: #d4a012;
+  color: #fff;
+  font-weight: bold;
+}
+
+.calendar-day-bs.empty {
+  background-color: transparent;
+  cursor: default;
+}
+
+.calendar-day-ad {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #fef8e7;
+  border: 2px solid #f5c842;
+  border-radius: 50%;
+  font-size: 13px;
+  color: #333;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.calendar-day-ad:hover {
+  background-color: #f5c842;
+}
+
+.calendar-day-ad.selected {
+  background-color: #f5c842;
+  border-color: #d4a012;
+  font-weight: bold;
+}
+
+.calendar-day-ad.empty {
+  background-color: transparent;
+  border: none;
+  cursor: default;
+}
+
+/* Captcha */
+.captcha-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.captcha-image {
+  height: 50px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.refresh-captcha {
+  color: #666;
+  padding: 5px;
+  border: none;
+  background: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: color 0.2s, transform 0.2s;
+}
+
+.refresh-captcha:hover {
+  color: #f5a623;
+  transform: rotate(180deg);
+}
+
+.refresh-captcha:active {
+  transform: rotate(360deg);
+}
+
+/* Submit Button */
+.btn-submit {
+  background-color: #f5a623;
+  color: #fff;
+  border: none;
+  padding: 12px 30px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.btn-submit:hover {
+  background-color: #e09000;
+  color: #fff;
+}
+
+/* Footer */
+.main-footer {
+  background-color: #333;
+  padding: 30px 0;
+  position: relative;
+}
+
+.footer-content {
+  text-align: center;
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.footer-logo .logo-icon {
+  width: 40px;
+  height: 40px;
+}
+
+.footer-logo .logo-text {
+  color: #fff;
+  font-size: 1.3rem;
+}
+
+.scroll-to-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 45px;
+  height: 45px;
+  background-color: #f5a623;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  transition: background-color 0.3s;
+}
+
+.scroll-to-top:hover {
+  background-color: #e09000;
+}
+
+/* Validation Errors */
+.text-danger {
+  color: #dc3545 !important;
+}
+
+.text-danger.small,
+.field-validation-error {
+  font-size: 0.8rem;
+  display: block;
+  margin-top: 4px;
+}
+
+/* Text Primary */
+.text-primary {
+  color: #0d6efd !important;
+}
+
+/* Select2 custom styling */
+.select2-container--bootstrap-5 .select2-selection {
+  border: none !important;
+  border-bottom: 1px dotted #999 !important;
+  border-radius: 0 !important;
+  min-height: 42px !important;
+  padding: 0 0 6px 0 !important;
+  background-color: transparent !important;
+}
+
+.select2-container--bootstrap-5 .select2-selection--single .select2-selection__rendered {
+  padding-left: 0 !important;
+  color: #333 !important;
+  line-height: 32px !important;
+}
+
+.select2-container--bootstrap-5 .select2-dropdown {
+  border: 1px solid #ccc !important;
+}
+
+.select2-container--bootstrap-5 .select2-results__option--highlighted {
+  background-color: #f5a623 !important;
+  color: #fff !important;
+}
+
+.select2-container--bootstrap-5 .select2-search__field {
+  border: 1px solid #ccc !important;
+  padding: 8px !important;
+}
+
+.form-floating-custom .select2-container {
+  width: 100% !important;
+  margin-top: 2px;
+}
+
+/* Nepali datepicker custom styling to match golden theme */
+.nepali-dp-container {
+  z-index: 9999 !important;
+}
+
+.nepali-dp-header {
+  background: linear-gradient(135deg, #f5a623 0%, #f7b731 100%) !important;
+}
+
+.nepali-dp-table thead {
+  background-color: #f5a623 !important;
+}
+
+.nepali-dp-table tbody td {
+  background-color: #f5a623 !important;
+  color: #333 !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+}
+
+.nepali-dp-table tbody td:hover {
+  background-color: #e09000 !important;
+}
+
+.nepali-dp-table tbody td.selected {
+  background-color: #d48800 !important;
+  color: #fff !important;
+}
+
+/* Validation summary styling */
+.validation-summary {
+  margin-bottom: 20px;
+  border-left: 4px solid #dc3545;
+}
+
+.validation-list {
+  margin-top: 10px;
+  margin-bottom: 0;
+  padding-left: 20px;
+}
+
+.validation-list li {
+  color: #dc3545;
+  font-size: 0.9rem;
+  margin-bottom: 5px;
+}
+
+/* ========================================
+   Responsive Styles
+======================================== */
+
+/* Large devices (desktops, less than 1200px) */
+@media (max-width: 1199.98px) {
+  .hero-title {
+    font-size: 2.2rem;
+  }
+
+  .form-card {
+    padding: 25px;
+  }
+}
+
+/* Medium devices (tablets, less than 992px) */
+@media (max-width: 991.98px) {
+  .header-content {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .header-right {
+    align-items: center;
+  }
+
+  .hero-title {
+    font-size: 2rem;
+  }
+
+  .hero-section {
+    padding: 40px 0 60px;
+  }
+
+  .radio-group {
+    gap: 10px;
+  }
+
+  .form-card {
+    padding: 20px;
+  }
+
+  .row.mb-4 > div {
+    margin-bottom: 20px;
+  }
+}
+
+/* Small devices (landscape phones, less than 768px) */
+@media (max-width: 767.98px) {
+  .main-header {
+    padding: 10px 0;
+  }
+
+  .logo-text {
+    font-size: 1.2rem;
+  }
+
+  .support-info {
+    font-size: 0.8rem;
+    text-align: center;
+  }
+
+  .hero-title {
+    font-size: 1.6rem;
+  }
+
+  .hero-subtitle {
+    font-size: 0.9rem;
+  }
+
+  .product-dropdown {
+    max-width: 100%;
+    padding: 0 20px;
+  }
+
+  .question-text {
+    font-size: 1rem;
+  }
+
+  .form-card {
+    padding: 15px;
+    margin: 0 -15px;
+    border-radius: 0;
+  }
+
+  .radio-group {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .row.mb-4 > div {
+    margin-bottom: 15px;
+  }
+
+  .captcha-container {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .btn-submit {
+    width: 100%;
+    padding: 15px 20px;
+  }
+
+  .scroll-to-top {
+    bottom: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .nrb-message-card {
+    padding: 30px 20px;
+  }
+}
+
+/* Extra small devices (portrait phones, less than 576px) */
+@media (max-width: 575.98px) {
+  .logo-icon {
+    width: 35px;
+    height: 35px;
+  }
+
+  .logo-text {
+    font-size: 1.1rem;
+  }
+
+  .social-links span {
+    display: none;
+  }
+
+  .hero-section {
+    padding: 30px 0 50px;
+  }
+
+  .hero-title {
+    font-size: 1.4rem;
+  }
+
+  .title-underline {
+    width: 40px;
+    margin-bottom: 15px;
+  }
+
+  .form-section {
+    padding: 20px 0 40px;
+  }
+
+  .form-label-inline {
+    font-size: 0.85rem;
+  }
+
+  .floating-label {
+    font-size: 0.75rem;
+  }
+
+  .form-floating-custom .form-control,
+  .form-floating-custom .form-select {
+    padding: 10px 12px;
+    font-size: 0.9rem;
+  }
+
+  .footer-logo .logo-text {
+    font-size: 1.1rem;
+  }
+}

@@ -1,0 +1,331 @@
+{
+  "Version": 1,
+  "Hash": "ODPAxdH/s7elfw/WKJ1zQsmpwUH8quEPMW6YCnxFwas=",
+  "Source": "SiddharthaBankForm",
+  "BasePath": "_content/SiddharthaBankForm",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [
+    {
+      "Name": "SiddharthaBankForm\\wwwroot",
+      "Source": "SiddharthaBankForm",
+      "ContentRoot": "C:\\Users\\Acer Nirto V 15\\Desktop\\siddhartha-bank-form\\wwwroot\\",
+      "BasePath": "_content/SiddharthaBankForm",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": [
+    {
+      "Identity": "C:\\Users\\Acer Nirto V 15\\Desktop\\siddhartha-bank-form\\wwwroot\\css\\site.css",
+      "SourceId": "SiddharthaBankForm",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\Acer Nirto V 15\\Desktop\\siddhartha-bank-form\\wwwroot\\",
+      "BasePath": "_content/SiddharthaBankForm",
+      "RelativePath": "css/site#[.{fingerprint}]?.css",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "6yffcwzq9a",
+      "Integrity": "frp1rSGHCNsOp7uvnldX/7kTBxU7tMsqVuvIorHbuCM=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\css\\site.css"
+    },
+    {
+      "Identity": "C:\\Users\\Acer Nirto V 15\\Desktop\\siddhartha-bank-form\\wwwroot\\images\\README.md",
+      "SourceId": "SiddharthaBankForm",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\Acer Nirto V 15\\Desktop\\siddhartha-bank-form\\wwwroot\\",
+      "BasePath": "_content/SiddharthaBankForm",
+      "RelativePath": "images/README#[.{fingerprint}]?.md",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "h840rp8ygz",
+      "Integrity": "j+so0tM4WhzDjCBulb4RBYYOyWwMnztqDTtOxaq3YM0=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\images\\README.md"
+    },
+    {
+      "Identity": "C:\\Users\\Acer Nirto V 15\\Desktop\\siddhartha-bank-form\\wwwroot\\images\\siddhartha-logo.svg",
+      "SourceId": "SiddharthaBankForm",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\Acer Nirto V 15\\Desktop\\siddhartha-bank-form\\wwwroot\\",
+      "BasePath": "_content/SiddharthaBankForm",
+      "RelativePath": "images/siddhartha-logo#[.{fingerprint}]?.svg",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "8qqz6s5xm8",
+      "Integrity": "ELiUnauMZiEXPOBbNjpi5b2U3kY+iQ4kzK11ayd2js8=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\images\\siddhartha-logo.svg"
+    }
+  ],
+  "Endpoints": [
+    {
+      "Route": "css/site.6yffcwzq9a.css",
+      "AssetFile": "C:\\Users\\Acer Nirto V 15\\Desktop\\siddhartha-bank-form\\wwwroot\\css\\site.css",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "17086"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"frp1rSGHCNsOp7uvnldX/7kTBxU7tMsqVuvIorHbuCM=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 09 Jan 2026 06:52:10 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "6yffcwzq9a"
+        },
+        {
+          "Name": "label",
+          "Value": "css/site.css"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-frp1rSGHCNsOp7uvnldX/7kTBxU7tMsqVuvIorHbuCM="
+        }
+      ]
+    },
+    {
+      "Route": "css/site.css",
+      "AssetFile": "C:\\Users\\Acer Nirto V 15\\Desktop\\siddhartha-bank-form\\wwwroot\\css\\site.css",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "17086"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"frp1rSGHCNsOp7uvnldX/7kTBxU7tMsqVuvIorHbuCM=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 09 Jan 2026 06:52:10 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-frp1rSGHCNsOp7uvnldX/7kTBxU7tMsqVuvIorHbuCM="
+        }
+      ]
+    },
+    {
+      "Route": "images/README.h840rp8ygz.md",
+      "AssetFile": "C:\\Users\\Acer Nirto V 15\\Desktop\\siddhartha-bank-form\\wwwroot\\images\\README.md",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "366"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/markdown"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"j+so0tM4WhzDjCBulb4RBYYOyWwMnztqDTtOxaq3YM0=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 09 Jan 2026 06:48:50 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "h840rp8ygz"
+        },
+        {
+          "Name": "label",
+          "Value": "images/README.md"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-j+so0tM4WhzDjCBulb4RBYYOyWwMnztqDTtOxaq3YM0="
+        }
+      ]
+    },
+    {
+      "Route": "images/README.md",
+      "AssetFile": "C:\\Users\\Acer Nirto V 15\\Desktop\\siddhartha-bank-form\\wwwroot\\images\\README.md",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "366"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/markdown"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"j+so0tM4WhzDjCBulb4RBYYOyWwMnztqDTtOxaq3YM0=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 09 Jan 2026 06:48:50 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-j+so0tM4WhzDjCBulb4RBYYOyWwMnztqDTtOxaq3YM0="
+        }
+      ]
+    },
+    {
+      "Route": "images/siddhartha-logo.8qqz6s5xm8.svg",
+      "AssetFile": "C:\\Users\\Acer Nirto V 15\\Desktop\\siddhartha-bank-form\\wwwroot\\images\\siddhartha-logo.svg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "45562"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/svg+xml"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"ELiUnauMZiEXPOBbNjpi5b2U3kY+iQ4kzK11ayd2js8=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 09 Jan 2026 07:02:03 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "8qqz6s5xm8"
+        },
+        {
+          "Name": "label",
+          "Value": "images/siddhartha-logo.svg"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-ELiUnauMZiEXPOBbNjpi5b2U3kY+iQ4kzK11ayd2js8="
+        }
+      ]
+    },
+    {
+      "Route": "images/siddhartha-logo.svg",
+      "AssetFile": "C:\\Users\\Acer Nirto V 15\\Desktop\\siddhartha-bank-form\\wwwroot\\images\\siddhartha-logo.svg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "45562"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/svg+xml"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"ELiUnauMZiEXPOBbNjpi5b2U3kY+iQ4kzK11ayd2js8=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 09 Jan 2026 07:02:03 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-ELiUnauMZiEXPOBbNjpi5b2U3kY+iQ4kzK11ayd2js8="
+        }
+      ]
+    }
+  ]
+}

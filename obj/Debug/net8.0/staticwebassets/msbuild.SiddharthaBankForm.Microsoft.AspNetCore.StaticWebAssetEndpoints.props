@@ -1,0 +1,40 @@
+﻿<Project>
+  <ItemGroup>
+    <StaticWebAssetEndpoint Include="_content/SiddharthaBankForm/css/site.6yffcwzq9a.css">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\site.css'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"6yffcwzq9a"},{"Name":"integrity","Value":"sha256-frp1rSGHCNsOp7uvnldX/7kTBxU7tMsqVuvIorHbuCM="},{"Name":"label","Value":"_content/SiddharthaBankForm/css/site.css"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"17086"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022frp1rSGHCNsOp7uvnldX/7kTBxU7tMsqVuvIorHbuCM=\u0022"},{"Name":"Last-Modified","Value":"Fri, 09 Jan 2026 06:52:10 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/SiddharthaBankForm/css/site.css">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\site.css'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-frp1rSGHCNsOp7uvnldX/7kTBxU7tMsqVuvIorHbuCM="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"17086"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022frp1rSGHCNsOp7uvnldX/7kTBxU7tMsqVuvIorHbuCM=\u0022"},{"Name":"Last-Modified","Value":"Fri, 09 Jan 2026 06:52:10 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/SiddharthaBankForm/images/README.h840rp8ygz.md">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\images\README.md'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"h840rp8ygz"},{"Name":"integrity","Value":"sha256-j\u002Bso0tM4WhzDjCBulb4RBYYOyWwMnztqDTtOxaq3YM0="},{"Name":"label","Value":"_content/SiddharthaBankForm/images/README.md"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"366"},{"Name":"Content-Type","Value":"text/markdown"},{"Name":"ETag","Value":"\u0022j\u002Bso0tM4WhzDjCBulb4RBYYOyWwMnztqDTtOxaq3YM0=\u0022"},{"Name":"Last-Modified","Value":"Fri, 09 Jan 2026 06:48:50 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/SiddharthaBankForm/images/README.md">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\images\README.md'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-j\u002Bso0tM4WhzDjCBulb4RBYYOyWwMnztqDTtOxaq3YM0="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"366"},{"Name":"Content-Type","Value":"text/markdown"},{"Name":"ETag","Value":"\u0022j\u002Bso0tM4WhzDjCBulb4RBYYOyWwMnztqDTtOxaq3YM0=\u0022"},{"Name":"Last-Modified","Value":"Fri, 09 Jan 2026 06:48:50 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/SiddharthaBankForm/images/siddhartha-logo.8qqz6s5xm8.svg">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\images\siddhartha-logo.svg'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"8qqz6s5xm8"},{"Name":"integrity","Value":"sha256-ELiUnauMZiEXPOBbNjpi5b2U3kY\u002BiQ4kzK11ayd2js8="},{"Name":"label","Value":"_content/SiddharthaBankForm/images/siddhartha-logo.svg"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"45562"},{"Name":"Content-Type","Value":"image/svg\u002Bxml"},{"Name":"ETag","Value":"\u0022ELiUnauMZiEXPOBbNjpi5b2U3kY\u002BiQ4kzK11ayd2js8=\u0022"},{"Name":"Last-Modified","Value":"Fri, 09 Jan 2026 07:02:03 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/SiddharthaBankForm/images/siddhartha-logo.svg">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\images\siddhartha-logo.svg'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-ELiUnauMZiEXPOBbNjpi5b2U3kY\u002BiQ4kzK11ayd2js8="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=3600, must-revalidate"},{"Name":"Content-Length","Value":"45562"},{"Name":"Content-Type","Value":"image/svg\u002Bxml"},{"Name":"ETag","Value":"\u0022ELiUnauMZiEXPOBbNjpi5b2U3kY\u002BiQ4kzK11ayd2js8=\u0022"},{"Name":"Last-Modified","Value":"Fri, 09 Jan 2026 07:02:03 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+  </ItemGroup>
+</Project>
