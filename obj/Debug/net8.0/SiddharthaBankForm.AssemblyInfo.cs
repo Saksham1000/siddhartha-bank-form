@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SiddharthaBankForm")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6bcc1e2066ea6d35c5c9cc45c218168542de91ca")]
 [assembly: System.Reflection.AssemblyProductAttribute("SiddharthaBankForm")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SiddharthaBankForm")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

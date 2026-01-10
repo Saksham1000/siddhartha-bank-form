@@ -37,7 +37,6 @@ C:\Users\Acer Nirto V 15\Downloads\siddhartha-bank-form\obj\Debug\net8.0\Siddhar
 C:\Users\Acer Nirto V 15\Downloads\siddhartha-bank-form\obj\Debug\net8.0\ref\SiddharthaBankForm.dll
 C:\Users\Acer Nirto V 15\Desktop\siddhartha-bank-form\bin\Debug\net8.0\appsettings.Development.json
 C:\Users\Acer Nirto V 15\Desktop\siddhartha-bank-form\bin\Debug\net8.0\appsettings.json
-C:\Users\Acer Nirto V 15\Desktop\siddhartha-bank-form\bin\Debug\net8.0\package.json
 C:\Users\Acer Nirto V 15\Desktop\siddhartha-bank-form\bin\Debug\net8.0\SiddharthaBankForm.staticwebassets.endpoints.json
 C:\Users\Acer Nirto V 15\Desktop\siddhartha-bank-form\bin\Debug\net8.0\SiddharthaBankForm.staticwebassets.runtime.json
 C:\Users\Acer Nirto V 15\Desktop\siddhartha-bank-form\bin\Debug\net8.0\SiddharthaBankForm.exe
@@ -72,3 +71,4 @@ C:\Users\Acer Nirto V 15\Desktop\siddhartha-bank-form\obj\Debug\net8.0\refint\Si
 C:\Users\Acer Nirto V 15\Desktop\siddhartha-bank-form\obj\Debug\net8.0\SiddharthaBankForm.pdb
 C:\Users\Acer Nirto V 15\Desktop\siddhartha-bank-form\obj\Debug\net8.0\SiddharthaBankForm.genruntimeconfig.cache
 C:\Users\Acer Nirto V 15\Desktop\siddhartha-bank-form\obj\Debug\net8.0\ref\SiddharthaBankForm.dll
+C:\Users\Acer Nirto V 15\Desktop\siddhartha-bank-form\obj\Debug\net8.0\SiddharthaBankForm.sourcelink.json
