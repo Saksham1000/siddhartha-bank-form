@@ -299,6 +299,12 @@
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     <script>
         $(document).ready(function () {
+            // Check if NepaliFunctions is available
+            if (typeof NepaliFunctions === 'undefined') {
+                console.error('NepaliFunctions is not loaded. Please ensure the Nepali Date Picker library is loaded.');
+                return;
+            }
+
             // Existing account toggle
             $('#hasExistingAccount').on('change', function () {
                 if ($(this).is(':checked')) {
@@ -323,66 +329,264 @@
             var isConvertingBS = false, isConvertingAD = false;
             var isConvertingNIDBS = false, isConvertingNIDAD = false;
 
-            // Initialize Nepali Datepickers
-            $('#dobBS, #nidIssueDateBS').nepaliDatePicker({
+            // Function to convert BS to AD
+            function convertBSToAD(bsDate, targetADSelector) {
+                console.log('convertBSToAD called with:', bsDate, 'target:', targetADSelector);
+                
+                if (!bsDate) {
+                    console.log('convertBSToAD: bsDate is empty');
+                    return;
+                }
+                
+                var bsDateStr = (typeof bsDate === 'string') ? bsDate.trim() : '';
+                if (bsDateStr === '') {
+                    console.log('convertBSToAD: bsDate is empty string');
+                    return;
+                }
+                
+                try {
+                    // The bsDate should be a string (YYYY-MM-DD) from the input field
+                    console.log('Attempting to parse BS date:', bsDateStr);
+                    
+                    // Parse the BS date string (format: YYYY-MM-DD)
+                    var bsObj = NepaliFunctions.ParseDate(bsDateStr);
+                    console.log('Parsed BS object:', bsObj);
+                    
+                    if (!bsObj || !bsObj.year || !bsObj.month || !bsObj.day) {
+                        console.error('Failed to parse BS date or invalid format:', bsDateStr, 'Parsed:', bsObj);
+                        return;
+                    }
+                    
+                    // Convert BS to AD
+                    console.log('Converting BS to AD...');
+                    var adObj = NepaliFunctions.BS2AD(bsObj);
+                    console.log('AD object:', adObj);
+                    
+                    if (!adObj || !adObj.year || !adObj.month || !adObj.day) {
+                        console.error('Failed to convert BS to AD or invalid result:', adObj);
+                        return;
+                    }
+                    
+                    // Format as YYYY-MM-DD
+                    var adStr = adObj.year + '-' + 
+                                String(adObj.month).padStart(2, '0') + '-' + 
+                                String(adObj.day).padStart(2, '0');
+                    
+                    console.log('Converted BS ' + bsDateStr + ' to AD ' + adStr);
+                    
+                    // Update the AD field
+                    $(targetADSelector).val(adStr);
+                    $(targetADSelector).trigger('change'); // Trigger change event for validation
+                    
+                    console.log('Successfully updated AD field:', targetADSelector, 'with value:', adStr);
+                } catch (e) {
+                    console.error('BS to AD conversion error:', e, 'BS Date:', bsDate);
+                    console.error('Stack:', e.stack);
+                }
+            }
+
+            // Store previous values to detect changes
+            var prevDobBSValue = $('#dobBS').val() || '';
+            
+            // Function to check and convert BS date
+            function checkAndConvertDobBS() {
+                var currentValue = $('#dobBS').val();
+                console.log('checkAndConvertDobBS: current value =', currentValue, 'prev value =', prevDobBSValue, 'isConvertingBS =', isConvertingBS);
+                
+                if (currentValue && currentValue !== prevDobBSValue && !isConvertingBS) {
+                    if (currentValue.match(/^\d{4}-\d{2}-\d{2}$/)) {
+                        console.log('Valid date format detected, converting...');
+                        prevDobBSValue = currentValue;
+                        isConvertingBS = true;
+                        convertBSToAD(currentValue, '#dobAD');
+                        setTimeout(function() { isConvertingBS = false; }, 200);
+                    } else {
+                        console.log('Invalid date format:', currentValue);
+                    }
+                } else {
+                    console.log('Skipping conversion - no change or already converting');
+                }
+            }
+
+            // Initialize Nepali Datepickers for Date of Birth  
+            console.log('Initializing Nepali Date Picker for dobBS...');
+            $('#dobBS').nepaliDatePicker({
+                dateFormat: 'YYYY-MM-DD',
+                closeOnDateSelect: true,
+                ndpYear: true,
+                ndpMonth: true,
+                ndpYearCount: 100
+            });
+            console.log('Nepali Date Picker initialized for dobBS');
+
+            // Watch for value changes - use multiple event listeners
+            $('#dobBS').on('change input', function() {
+                checkAndConvertDobBS();
+            });
+
+            // Watch when calendar icon is clicked and check after picker closes
+            $('#dobBS, #dobBSCalendarIcon').on('click', function() {
+                // Check immediately and then periodically while picker might be open
+                setTimeout(checkAndConvertDobBS, 500);
+                setTimeout(checkAndConvertDobBS, 1000);
+                setTimeout(checkAndConvertDobBS, 1500);
+            });
+
+            // Monitor input focus/blur to catch when picker closes
+            var dobBSWatchInterval = null;
+            $('#dobBS').on('focus', function() {
+                // Start watching when input gets focus
+                if (dobBSWatchInterval) clearInterval(dobBSWatchInterval);
+                dobBSWatchInterval = setInterval(checkAndConvertDobBS, 300);
+            });
+
+            $('#dobBS').on('blur', function() {
+                // Check one more time after blur (picker closed)
+                if (dobBSWatchInterval) {
+                    clearInterval(dobBSWatchInterval);
+                    dobBSWatchInterval = null;
+                }
+                setTimeout(checkAndConvertDobBS, 500);
+            });
+
+            // Store previous values for NID
+            var prevNidBSValue = $('#nidIssueDateBS').val() || '';
+            
+            // Function to check and convert NID BS date
+            function checkAndConvertNidBS() {
+                var currentValue = $('#nidIssueDateBS').val();
+                if (currentValue && currentValue !== prevNidBSValue && !isConvertingNIDBS) {
+                    if (currentValue.match(/^\d{4}-\d{2}-\d{2}$/)) {
+                        prevNidBSValue = currentValue;
+                        isConvertingNIDBS = true;
+                        convertBSToAD(currentValue, '#nidIssueDateAD');
+                        setTimeout(function() { isConvertingNIDBS = false; }, 200);
+                    }
+                }
+            }
+
+            // Initialize Nepali Datepickers for National ID Issue Date
+            $('#nidIssueDateBS').nepaliDatePicker({
                 dateFormat: 'YYYY-MM-DD',
                 closeOnDateSelect: true,
                 ndpYear: true,
                 ndpMonth: true,
                 ndpYearCount: 100,
-                onChange: function () {
-                    var id = $(this).attr('id');
-                    var bsDate = $(this).val();
-                    if (!bsDate) return;
-
-                    var targetAD = id === 'dobBS' ? '#dobAD' : '#nidIssueDateAD';
-                    var flag = id === 'dobBS' ? 'isConvertingBS' : 'isConvertingNIDBS';
-
-                    if (window[flag]) return;
-                    window[flag] = true;
-
-                    try {
-                        var bsObj = NepaliFunctions.ParseDate(bsDate);
-                        var adObj = NepaliFunctions.BS2AD(bsObj);
-                        var adStr = adObj.year + '-' + String(adObj.month).padStart(2, '0') + '-' + String(adObj.day).padStart(2, '0');
-                        $(targetAD).val(adStr);
-                    } catch (e) {
-                        console.error('BS to AD conversion error:', e);
-                    }
-                    window[flag] = false;
+                onChange: function() {
+                    // This should fire when date is selected
+                    setTimeout(checkAndConvertNidBS, 300);
                 }
             });
 
+            // Watch for value changes - use multiple event listeners
+            $('#nidIssueDateBS').on('change input', function() {
+                checkAndConvertNidBS();
+            });
+
+            // Watch when calendar icon is clicked and check after picker closes
+            $('#nidIssueDateBS, #nidIssueDateBSCalendarIcon').on('click', function() {
+                setTimeout(checkAndConvertNidBS, 500);
+                setTimeout(checkAndConvertNidBS, 1000);
+                setTimeout(checkAndConvertNidBS, 1500);
+            });
+
+            // Monitor input focus/blur to catch when picker closes
+            var nidBSWatchInterval = null;
+            $('#nidIssueDateBS').on('focus', function() {
+                if (nidBSWatchInterval) clearInterval(nidBSWatchInterval);
+                nidBSWatchInterval = setInterval(checkAndConvertNidBS, 300);
+            });
+
+            $('#nidIssueDateBS').on('blur', function() {
+                if (nidBSWatchInterval) {
+                    clearInterval(nidBSWatchInterval);
+                    nidBSWatchInterval = null;
+                }
+                setTimeout(checkAndConvertNidBS, 500);
+            });
+
+            // Function to convert AD to BS
+            function convertADToBS(adDate, targetBSSelector) {
+                if (!adDate || adDate.trim() === '') return;
+                
+                try {
+                    // Parse the AD date (format: YYYY-MM-DD)
+                    var parts = adDate.split('-');
+                    if (parts.length !== 3) {
+                        console.error('Invalid AD date format:', adDate);
+                        return;
+                    }
+                    
+                    var adObj = { 
+                        year: parseInt(parts[0]), 
+                        month: parseInt(parts[1]), 
+                        day: parseInt(parts[2]) 
+                    };
+                    
+                    // Convert AD to BS
+                    var bsObj = NepaliFunctions.AD2BS(adObj);
+                    if (!bsObj) {
+                        console.error('Failed to convert AD to BS');
+                        return;
+                    }
+                    
+                    // Format as YYYY-MM-DD
+                    var bsStr = bsObj.year + '-' + 
+                                String(bsObj.month).padStart(2, '0') + '-' + 
+                                String(bsObj.day).padStart(2, '0');
+                    
+                    // Update the BS field
+                    $(targetBSSelector).val(bsStr);
+                    
+                    // Update the nepali datepicker if it's initialized
+                    var $picker = $(targetBSSelector);
+                    if ($picker.data('nepaliDatePicker')) {
+                        try {
+                            $picker.data('nepaliDatePicker').setDate(bsStr);
+                        } catch (e) {
+                            console.log('Could not update datepicker programmatically');
+                        }
+                    }
+                } catch (e) {
+                    console.error('AD to BS conversion error:', e, 'AD Date:', adDate);
+                }
+            }
+
             // A.D. fields: change to date type on focus, open picker on icon click
-            $('#dobAD, #nidIssueDateAD').on('focus click', function () {
+            $('#dobAD').on('focus click', function () {
                 this.type = 'date';
                 this.focus();
-            }).on('blur change', function () {
+            }).on('blur', function () {
+                if (!this.value) this.type = 'text';
+            }).on('change', function () {
+                var adDate = $(this).val();
+                if (isConvertingAD) return;
+                
+                if (adDate && adDate.trim() !== '' && adDate.match(/^\d{4}-\d{2}-\d{2}$/)) {
+                    isConvertingAD = true;
+                    convertADToBS(adDate, '#dobBS');
+                    setTimeout(function() { isConvertingAD = false; }, 100);
+                }
+                
                 if (!this.value) this.type = 'text';
             });
 
-            // Bidirectional A.D. → B.S. conversion
-            $('#dobAD, #nidIssueDateAD').on('change', function () {
-                var id = $(this).attr('id');
+            $('#nidIssueDateAD').on('focus click', function () {
+                this.type = 'date';
+                this.focus();
+            }).on('blur', function () {
+                if (!this.value) this.type = 'text';
+            }).on('change', function () {
                 var adDate = $(this).val();
-                if (!adDate) return;
-
-                var targetBS = id === 'dobAD' ? '#dobBS' : '#nidIssueDateBS';
-                var flag = id === 'dobAD' ? 'isConvertingAD' : 'isConvertingNIDAD';
-
-                if (window[flag]) return;
-                window[flag] = true;
-
-                try {
-                    var parts = adDate.split('-');
-                    var adObj = { year: +parts[0], month: +parts[1], day: +parts[2] };
-                    var bsObj = NepaliFunctions.AD2BS(adObj);
-                    var bsStr = bsObj.year + '-' + String(bsObj.month).padStart(2, '0') + '-' + String(bsObj.day).padStart(2, '0');
-                    $(targetBS).val(bsStr).data('nepaliDatePicker')?.setDate(bsStr);
-                } catch (e) {
-                    console.error('AD to BS conversion error:', e);
+                if (isConvertingNIDAD) return;
+                
+                if (adDate && adDate.trim() !== '' && adDate.match(/^\d{4}-\d{2}-\d{2}$/)) {
+                    isConvertingNIDAD = true;
+                    convertADToBS(adDate, '#nidIssueDateBS');
+                    setTimeout(function() { isConvertingNIDAD = false; }, 100);
                 }
-                window[flag] = false;
+                
+                if (!this.value) this.type = 'text';
             });
 
             // Icon clicks - open calendars (BS uses Nepali datepicker plugin if available)
